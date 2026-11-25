@@ -773,13 +773,6 @@ def generate_frames():
 
     if camera is None:
        camera = cv2.VideoCapture(0)
-    # if camera is None:
-    #     camera = cv2.VideoCapture(1, cv2.CAP_DSHOW)
-
-    # if not camera.isOpened():
-    #     print("Phone camera could not be opened!")
-    #     camera = None
-    #     return
 
     camera_running = True
     frame_count = 0
@@ -1016,13 +1009,6 @@ def generate_capture_frames():
     if capture_camera is None:
        capture_camera = cv2.VideoCapture(0)
 
-    # if capture_camera is None:
-    #     capture_camera = cv2.VideoCapture(1, cv2.CAP_DSHOW)
-
-    # if not capture_camera.isOpened():
-    #     print("Phone camera could not be opened for face capture!")
-    #     capture_camera = None
-    #     return
 
     frame_skip = 0
     duplicate_detected = False
