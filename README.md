@@ -208,8 +208,8 @@ h.Location Verification:
 The system uses the Haversine Formula to calculate the distance between the user's current location and the predefined college location.
 
 Sample Authorized Location
-Latitude  : 17.1510111
-Longitude : 81.632404
+Latitude  : 17.15176911
+Longitude : 81.630004
 Radius    : 200 meters
 Attendance is marked only if the user is within the allowed radius.
 
@@ -224,11 +224,9 @@ Step 3: Install Dependencies
 Step 4: Run the Application
 	    python app.py
 Step 5: Open Browser
-	     http://127.0.0.1:5000
+	     eg:http://122.0.0.1:4000
 
 Default Admin Credentials
-Username : admin
-Password : admin123
 The admin account is automatically created when the application runs for the first time.
 
 j.Attendance Recognition Process:
