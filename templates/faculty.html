@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Faculty</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+            color: white;
+        }
+
+        .container-box {
+            background: white;
+            color: black;
+            padding: 25px;
+            border-radius: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container mt-5">
+    <div class="container-box">
+
+        <div class="d-flex justify-content-between mb-3">
+            <h2>Faculty List</h2>
+            <div>
+                <a href="/add_faculty" class="btn btn-success">+ Add Faculty</a>
+                <a href="/admin_dashboard" class="btn btn-primary">Dashboard</a>
+            </div>
+        </div>
+
+        <table class="table table-bordered text-center">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Username</th>
+                    <th>Department</th>
+                    <th>Subject</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+            {% for f in faculty %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ f.username }}</td>
+                    <td>{{ f.department }}</td>
+                    <td>{{ f.subject }}</td>
+
+                    <td>
+                        <a href="/capture_faculty/{{f.username}}" class="btn btn-primary btn-sm">Capture</a>
+                        <a href="/edit_faculty/{{f.id}}" class="btn btn-warning btn-sm">Edit</a>
+                        <a href="/delete_faculty/{{f.id}}" class="btn btn-danger btn-sm"
+                           onclick="return confirm('Are you sure?')">Delete</a>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+
+        </table>
+
+    </div>
+</div>
+
+</body>
+</html>

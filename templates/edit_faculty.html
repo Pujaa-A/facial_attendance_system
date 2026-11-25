@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>edit faculty</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+    <div class="container">
+
+        <h2 style="text-align: center;">Edit Faculty</h2>
+
+        <form method="POST">
+
+            <!-- ✅ Pre-filled values -->
+            <input type="text" name="username" value="{{faculty.username}}" placeholder="Faculty Username" required>
+
+            <input type="password" name="password" value="{{faculty.password}}" placeholder="Password" required>
+
+            <input type="text" name="department" value="{{faculty.department}}" placeholder="Department" required>
+
+            <input type="text" name="subject" value="{{faculty.subject}}" placeholder="Subject" required>
+
+            <!-- ✅ Button text changed -->
+            <button type="submit">Update Faculty</button>
+
+            <!-- ✅ Back link -->
+            <a href="/faculty" class="back-link">Back to Faculty List</a>
+
+        </form>
+
+    </div>
+</body>
+
+</html>

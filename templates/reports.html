@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Attendance Reports</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #edeff2;
+        }
+
+        /* Main Content */
+        .main {
+            padding: 30px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        /* Top controls */
+        .top-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        /* Buttons */
+        button {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            background: #007bff;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        /* Inputs */
+        input[type=date],
+        select {
+            padding: 8px;
+        }
+
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+        }
+
+        th,
+        td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: black;
+            color: white;
+        }
+
+        .status-present {
+            color: green;
+            font-weight: bold;
+        }
+
+        .no-data {
+            text-align: center;
+            padding: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="main">
+
+        <!-- Header -->
+        <div class="header">
+            <h1>📋 Attendance Reports</h1>
+            {% if role == "admin" %}
+            <a href="/admin_dashboard">
+                <button>Back to Dashboard</button>
+            </a>
+            {% else %}
+            <a href="/faculty_dashboard">
+                <button>Back to Dashboard</button>
+            </a>
+            {% endif %}
+        </div>
+
+        <!-- Filters -->
+
+        <!-- Subject + Group Filter -->
+        <form method="GET" action="{% if role == 'faculty' %}/attendance_reports{% else %}/reports{% endif %}"
+            class="top-bar">
+
+            <label>Select Date:</label>
+            <input type="date" name="date" value="{{ request.args.get('date', '') }}">
+
+            {% if role == "admin" %}
+            <select name="subject">
+                <option value="">All Subjects</option>
+                {% for sub in subjects %}
+                <option value="{{ sub }}" {% if request.args.get('subject')==sub %} selected {% endif %}>
+                    {{ sub }}
+                </option>
+                {% endfor %}
+            </select>
+            {% endif %}
+
+            <select name="group">
+                <option value="">All Groups</option>
+                {% for g in groups %}
+                <option value="{{ g }}" {% if request.args.get('group')==g %} selected {% endif %}>
+                    {{ g }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <button type="submit">Apply Filter</button>
+
+            <!-- ✅ CLEAR BUTTON -->
+            <button type="button" onclick="clearFilters()" style="background-color: grey;">
+                Clear
+            </button>
+
+            <!-- ✅ DOWNLOAD BUTTON -->
+            <button type="button" onclick="downloadExcel()" style="background-color: green;">
+                Download Excel
+            </button>
+
+        </form>
+
+        <!-- Table -->
+        <table id="attendanceTable">
+
+            <thead>
+                <tr>
+                    <th>S.No</th>
+                    <th>Roll No</th>
+                    <th>Student</th>
+                    <th>Group</th>
+                    <th>Subject</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for record in records %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ record.roll_no }}</td>
+                    <td>{{ record.name }}</td>
+                    <td>{{ record.group }}</td>
+                    <td>{{ record.subject }}</td>
+                    <td>{{ record.date }}</td>
+                    <td>{{ record.time }}</td>
+                    <td class="status-present">{{ record.status }}</td>
+                </tr>
+                {% endfor %}
+
+                {% if records|length == 0 %}
+                <tr>
+                    <td colspan="8" class="no-data">No attendance records found</td>
+                </tr>
+                {% endif %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <script>
+
+        // ✅ CLEAR BUTTON (reloads page)
+        function clearFilters() {
+            let role = "{{ role }}";
+
+            if (role === "faculty") {
+                window.location.href = "/attendance_reports";
+            } else {
+                window.location.href = "/reports";
+            }
+        }
+
+        // ✅ DOWNLOAD WITH FILTERS
+        function downloadExcel() {
+
+            let selectedDate = document.querySelector("input[name='date']").value;
+            let selectedSubject = document.querySelector("select[name='subject']").value;
+            let selectedGroup = document.querySelector("select[name='group']").value;
+
+            let params = new URLSearchParams();
+
+            if (selectedDate) {
+                params.append("date", selectedDate);
+            }
+            if (selectedSubject) {
+                params.append("subject", selectedSubject);
+            }
+            if (selectedGroup) {
+                params.append("group", selectedGroup);
+            }
+
+            window.location.href = "/download_excel?" + params.toString();
+        }
+
+    </script>
+</body>
+
+</html>

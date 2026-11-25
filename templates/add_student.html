@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Add Student</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <!--<style>
+        body {
+            font-family: Arial;
+            background-image: url(https://img.freepik.com/free-vector/blue-background-with-white-line-middle_483537-4472.jpg?semt=ais_incoming&w=740&q=80);
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* Card */
+        .container {
+            background: rgba(190, 230, 235, 0.9);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 50px rgb(182, 210, 220);
+
+            padding: 50px;
+            border-radius: 10px;
+            width: 300px;
+        }
+
+        /* Inputs */
+        input {
+            width: 90%;
+            padding: 10px;
+            margin-bottom: 15px;
+
+            border: 1px solid #3a3737;
+            border-radius: 10px;
+        }
+
+        /* Button */
+        button {
+            padding: 10px;
+            background: #28a745;
+            border: none;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+
+            margin: 10px auto;
+            display: block;
+        }
+
+        /* Back link */
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #003366;
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>-->
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2 style="text-align: center;">Add Student</h2>
+
+        <form method="POST">
+
+            <input type="text" name="name" placeholder="Student Name" required>
+
+            <input type="text" name="roll_no" placeholder="Roll Number" required>
+
+            <input type="text" name="department" placeholder="Department" required>
+
+            <input type="text" name="group" placeholder="Group" required>
+
+            <button type="submit">Add & Capture Face</button>
+
+            <a href="/admin_dashboard" class="back-link">Back to Dashboard</a>
+
+        </form>
+
+    </div>
+
+</body>
+
+</html>

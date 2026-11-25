@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Attendance Dashboard</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+.chart-container{
+width:400px;
+margin:auto;
+}
+
+</style>
+
+</head>
+
+<body>
+
+    <!--<a href="/start_attendance">
+    <button style="padding:10px;font-size:18px;">
+        Start Face Recognition
+    </button>
+</a>-->
+
+<h2>Live Camera</h2>
+
+
+<img src="{{ url_for('video_feed') }}" width="640" height="480">
+
+<h2>Attendance Summary</h2>
+
+<p>Total Students: {{total_students}}</p>
+<p>Present: {{present}}</p>
+<p>Absent: {{absent}}</p>
+
+<div class="chart-container">
+<canvas id="attendanceChart"></canvas>
+</div>
+
+<script>
+
+const present = {{present}};
+const absent = {{absent}};
+
+const ctx = document.getElementById('attendanceChart');
+
+new Chart(ctx,{
+type:'pie',
+data:{
+labels:['Present','Absent'],
+datasets:[{
+data:[present,absent]
+}]
+}
+});
+
+</script>
+
+</body>
+</html>

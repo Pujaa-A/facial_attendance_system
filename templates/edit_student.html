@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+       <meta charset="UTF-8">
+       <meta name="viewport" content="width=device-width, initial-scale=1.0">
+       <title>Document</title>
+       <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+       <div class="container">
+
+              <h2 style="text-align: center;">Edit Student</h2>
+
+              <form method="POST">
+
+                     <!-- ✅ Pre-filled values -->
+                     <input type="text" name="name" value="{{student.name}}" placeholder="Student Name" required>
+
+                     <input type="text" name="roll_no" value="{{student.roll_no}}" placeholder="Roll Number" required>
+
+                     <input type="text" name="department" value="{{student.department}}" placeholder="Department"
+                            required>
+
+                     <input type="text" name="group" value="{{student.group}}" placeholder="Group" required>
+
+                     <!-- ✅ Button -->
+                     <button type="submit">Update Student</button>
+
+                     <!-- ✅ Back link -->
+                     <a href="/students" class="back-link">Back to Student List</a>
+
+              </form>
+
+       </div>
+
+</body>
+
+</html>

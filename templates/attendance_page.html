@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Face Recognition Attendance</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='capture.css') }}">
+
+
+    <!--<style>
+
+body{
+margin:0;
+font-family:Arial;
+background-image:url(https://img.freepik.com/free-vector/blue-background-with-white-line-middle_483537-4472.jpg?semt=ais_incoming&w=740&q=80);
+background-size: cover;
+background-position: center;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.container{
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+text-align:center;
+}
+
+.camera{
+width:500px;
+height:350px;
+border:2px solid #ddd;
+border-radius:8px;
+overflow:hidden;
+margin-bottom:20px;
+}
+
+.camera img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+button{
+padding:12px 25px;
+background:#dc3545;
+color:white;
+border:none;
+border-radius:6px;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#c82333;
+}
+
+</style>-->
+
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Face Recognition Attendance</h2>
+
+        <div class="camera" id="camera" style="display:none;">
+            <img src="{{ url_for('video_feed') }}">
+        </div>
+
+        <button onclick="stopCamera()">Stop Attendance</button>
+
+    </div>
+
+    <script>
+
+        function checkLocation() {
+
+            if (navigator.geolocation) {
+
+                navigator.geolocation.getCurrentPosition(function (position) {
+
+                    let lat = position.coords.latitude;
+                    let lon = position.coords.longitude;
+
+                    fetch("/verify_location", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/x-www-form-urlencoded"
+                        },
+                        body: `lat=${lat}&lon=${lon}`
+                    })
+                        .then(res => res.text())
+                        .then(data => {
+
+                            if (data === "ALLOW") {
+                                document.getElementById("camera").style.display = "block";
+                            }
+                            else {
+                                alert("❌ You are not in college location!");
+                            }
+
+                        });
+
+                });
+
+            }
+            else {
+                alert("Geolocation not supported");
+            }
+        }
+
+        window.onload = checkLocation;
+
+        function stopCamera() {
+            fetch('/stop_camera').then(() => {
+                window.location.href = "/faculty_dashboard"
+            })
+        }
+
+    </script>
+
+</body>
+
+</html>

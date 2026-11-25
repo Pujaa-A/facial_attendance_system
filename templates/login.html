@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Login - AI Attendance System</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+
+            background-image: url(https://img.freepik.com/free-vector/blue-background-with-white-line-middle_483537-4472.jpg?semt=ais_incoming&w=740&q=80);
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Card */
+        .container {
+            width: 25rem;
+            padding: 20px;
+            border-radius: 20px;
+
+            background: rgba(169, 222, 229, 0.9);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 30px rgb(135, 188, 205);
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Title */
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        /* Form */
+        form {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Input fields */
+        input[type=text],
+        input[type=password] {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        /* Labels */
+        label {
+            width: 80%;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        /* Button */
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 15px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            display: block;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Login</h2>
+
+        <form method="POST">
+            <div>
+                <label>Username</label>
+                <input type="text" name="username" required>
+            </div>
+            <div>
+                <label>Password</label>
+                <input type="password" name="password" required>
+            </div>
+
+            <div>
+                <button type="submit">Login</button>
+            </div>
+        </form>
+
+        {% if error %}
+        <p style="color:red">{{ error }}</p>
+        {% endif %}
+
+
+        <a href="/" style="margin-top: 15px;color: black ; text-decoration: none;">back to Home</a>
+    </div>
+
+
+
+
+    <script>
+
+        function redirectUser(event) {
+
+            event.preventDefault()
+
+            let role = document.querySelector('input[name="role"]:checked').value
+
+            if (role === "admin") {
+                window.location.href = "/admin_dashboard"
+            }
+            else {
+                window.location.href = "/faculty_dashboard"
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>

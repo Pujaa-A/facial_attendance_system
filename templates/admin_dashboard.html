@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Admin Dashboard</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #f4f6f9;
+            display: flex;
+        }
+
+        
+
+        .sidebar {
+            width: 14rem;
+            color: white;
+            height: 100vh;
+            padding-top: 20px;
+            background-image: url(https://img.freepik.com/free-vector/blue-background-with-white-line-middle_483537-4472.jpg?semt=ais_incoming&w=740&q=80);
+            background-size: cover;
+
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+        }
+
+        .sidebar a:hover {
+            background: #3c5166;
+        }
+
+        
+
+        .main {
+            flex: 1;
+            padding: 30px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(2, 200px);
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 8px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        .card h3 {
+            margin: 0;
+            font-size: 16px;
+        }
+
+        .card p {
+            font-size: 24px;
+            margin: 10px 0 0;
+        }
+
+        
+
+        .buttons {
+            margin-top: 30px;
+        }
+       
+
+        
+
+      
+    </style>
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+
+    <div class="sidebar">
+
+        <h2>Admin Panel</h2>
+
+        <a href="#">Dashboard</a>
+        <a href="/students">Students</a>
+        <a href="/faculty">Faculty</a>
+        <a href="/reports">Attendance Reports</a>
+        <a href="/analytics">Analytics</a>
+
+        <a href="/logout">Logout</a>
+
+        <a href="/">Back to home </a>
+
+    </div>
+
+
+    <!-- Main Content -->
+
+    <div class="main">
+
+        <h1>Dashboard</h1>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Total Students</h3>
+                <p>{{ total_students }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Total Faculty</h3>
+                <p>{{ total_faculty }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Present Today</h3>
+                <p>{{ present_today }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Absent Today</h3>
+                <p>{{ absent_today }}</p>
+            </div>
+
+        </div>
+
+        <div class="buttons">
+
+            <a href="/reports" class="btn btn-primary">View Reports</a>
+            <a href="/analytics" class="btn btn-primary">Analytics</a>
+            <a href="/add_faculty" class="btn btn-primary">Add Faculty</a>
+            <a href="/add_student" class="btn btn-primary">Add Student</a>
+            <a href="/students" class="btn btn-primary">View Students</a>
+            <a href="/faculty" class="btn btn-primary">View faculty</a>
+
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
